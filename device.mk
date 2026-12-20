@@ -126,7 +126,3 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += persist.sys.usb.config=mtp,adb
 PRODUCT_ODM_PROPERTIES += persist.sys.usb.config=mtp,adb
 PRODUCT_ODM_DLKM_PROPERTIES += persist.sys.usb.config=mtp,adb
 PRODUCT_VENDOR_DLKM_PROPERTIES += persist.sys.usb.config=mtp,adb
-# ART JIT needs memfd_create, which the 3.10 kernel lacks.
-PRODUCT_VENDOR_PROPERTIES += \
-    dalvik.vm.usejit=false \
-    dalvik.vm.usejitprofiles=false
