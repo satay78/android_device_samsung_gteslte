@@ -72,7 +72,9 @@ TARGET_KERNEL_ADDITIONAL_FLAGS += HOSTCFLAGS= CPATH=
 # Shim
 TARGET_LD_SHIM_LIBS += \
     /system/lib/libcamera_client.so|/vendor/lib/libcamera_client_shim.so \
-    /system/lib/libstagefright.so|/system/lib/libstagefright_shim.so
+    /system/lib/libstagefright.so|/system/lib/libstagefright_shim.so \
+    /system/lib/libexynoscameraexternal.so|/vendor/lib/libcamera_client_shim.so \
+    /system/lib/libexynoscameraexternal.so|/vendor/lib/libexynoscamera_shim.so
 
 # Legacy BLOB Support
 TARGET_PROCESS_SDK_VERSION_OVERRIDE += \
