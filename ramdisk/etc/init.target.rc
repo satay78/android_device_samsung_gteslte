@@ -1,3 +1,7 @@
+on property:ro.vendor.gps.variant=t377w
+    mount none /vendor/etc/gps_t377w.xml /vendor/etc/gps.xml bind
+    mount none /vendor/etc/gps_t377w.conf /vendor/etc/gps.conf bind
+
 on boot
     # Update cpusets now that processors are up
     write /dev/cpuset/foreground/cpus 0-3
