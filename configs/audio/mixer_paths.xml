@@ -152,7 +152,7 @@
 		<ctl name="MIC3 MIC3 On" value="0" />
 		<ctl name="MIC1 MIC1 On" value="1" />
         <ctl name="MIC1 Boost Volume" value="2" />
-        <ctl name="MIC1 Volume" value="11" />
+        <ctl name="MIC1 Volume" value="19" />
         <ctl name="ADC Left Gain" value="127" />
         <ctl name="ADC Right Gain" value="127" />
         <ctl name="ADC UnMute" value="1" />
