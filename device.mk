@@ -26,6 +26,11 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths_0.xml \
     $(LOCAL_PATH)/configs/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml
 
+# GPS
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/gps/gps_t377w.xml:$(TARGET_COPY_OUT_VENDOR)/etc/gps_t377w.xml \
+    $(LOCAL_PATH)/configs/gps/gps_t377w.conf:$(TARGET_COPY_OUT_VENDOR)/etc/gps_t377w.conf
+
 # Boot animation
 TARGET_BOOTANIMATION_PRELOAD := true
 TARGET_BOOTANIMATION_TEXTURE_CACHE := true
