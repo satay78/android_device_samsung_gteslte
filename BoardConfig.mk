@@ -65,3 +65,6 @@ TARGET_LD_SHIM_LIBS += \
 # Legacy BLOB Support
 TARGET_PROCESS_SDK_VERSION_OVERRIDE += \
     /system/vendor/bin/hw/rild=27
+
+# Legacy camera HAL1 support required by the Android 13 compatibility patches.
+TARGET_HAS_LEGACY_CAMERA_HAL1 := true
