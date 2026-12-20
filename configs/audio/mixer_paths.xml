@@ -151,6 +151,22 @@
 		<ctl name="MIC2 MIC2 On" value="0" />
 		<ctl name="MIC3 MIC3 On" value="0" />
 		<ctl name="MIC1 MIC1 On" value="1" />
+        <ctl name="MIC1 Boost Volume" value="2" />
+        <ctl name="MIC1 Volume" value="11" />
+        <ctl name="ADC Left Gain" value="127" />
+        <ctl name="ADC Right Gain" value="127" />
+        <ctl name="ADC UnMute" value="1" />
+        <ctl name="AudioMixer Mixer En" value="On" />
+        <ctl name="AudioMixer SRC1 En" value="Off" />
+        <ctl name="AudioMixer SRC2 En" value="Off" />
+        <ctl name="AudioMixer SRC3 En" value="Off" />
+        <ctl name="AudioMixer CH1 Mixer En" value="On" />
+        <ctl name="AudioMixer CH2 Mixer En" value="Off" />
+        <ctl name="AudioMixer CH3 Mixer En" value="Off" />
+        <ctl name="AudioMixer CH4 Mixer En" value="Off" />
+        <ctl name="AudioMixer CH1 DOUT Select" value="AIF4IN" />
+        <ctl name="AudioMixer CH2 DOUT Select" value="AIF4IN" />
+        <ctl name="AudioMixer CH3 DOUT Select" value="DMIX_OUT" />
 	</path>
 
 	<path name="dev-2nd-mic">
