@@ -69,6 +69,11 @@ TARGET_KERNEL_CONFIG := lineage-gteslte_defconfig
 # The crDroid 6 override HOSTCFLAGS= CPATH= (for its prebuilt gcc glibc 2.17 sysroot)
 # empties that flag, so clang looks for the host ld, which the build forbids.
 
+# Recovery
+# Ship recovery.img whole instead of a recovery-from-boot patch: imgdiff -b cannot build the
+# boot-to-recovery patch for this LineageOS 17.1 build ("Failed to set bonus data").
+BOARD_USES_FULL_RECOVERY_IMAGE := true
+
 # Shim
 TARGET_LD_SHIM_LIBS += \
     /system/lib/libcamera_client.so|/vendor/lib/libcamera_client_shim.so \
