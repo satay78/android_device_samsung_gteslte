@@ -64,10 +64,10 @@ BOARD_FLASH_BLOCK_SIZE := 4096
 # Kernel
 TARGET_KERNEL_CONFIG := lineage-gteslte_defconfig
 
-# Link the kernel's host tools against the prebuilt gcc's own glibc 2.17 sysroot.
-# vendor/lineage adds -L/usr/lib/x86_64-linux-gnu, which mixes the sysroot's crt1.o with
-# host glibc >= 2.34 (Ubuntu 22.04+) and fails with undefined __libc_csu_init/fini.
-TARGET_KERNEL_ADDITIONAL_FLAGS += HOSTCFLAGS= CPATH=
+# LineageOS 17.1 builds the kernel's host tools with prebuilt clang and links them with
+# lld through HOSTCFLAGS="-fuse-ld=lld" (vendor/lineage/config/BoardConfigKernel.mk).
+# The crDroid 6 override HOSTCFLAGS= CPATH= (for its prebuilt gcc glibc 2.17 sysroot)
+# empties that flag, so clang looks for the host ld, which the build forbids.
 
 # Shim
 TARGET_LD_SHIM_LIBS += \
