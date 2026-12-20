@@ -16,6 +16,8 @@
 
 # Inherit from universal3475-common
 include device/samsung/universal3475-common/BoardConfigCommon.mk
+# gteslte kernel uses the 32-bit binder protocol (CONFIG_ANDROID_BINDER_IPC_32BIT=y).
+TARGET_USES_64_BIT_BINDER := false
 
 LOCAL_PATH := device/samsung/gteslte
 
