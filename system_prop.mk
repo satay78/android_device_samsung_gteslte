@@ -41,3 +41,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.telephony.get_imsi_from_sim=true \
     ro.ril.force_eri_from_xml=true
 
+
+
+# Restore adb on a wiped tablet, matching v6.27.
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.sys.usb.config=mtp,adb
