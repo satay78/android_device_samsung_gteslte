@@ -6,7 +6,8 @@
 # defined here stays stopped at boot until its persist.vendor.tabe.* switch
 # is set to 1; the switch persists across reboots, and 0 stops the service.
 
-# Camera provider (vendor.camera-provider-2-5): off by default.
+# Camera provider (vendor.camera-provider-2-5): on by default
+# (persist.vendor.tabe.camera=1 in system_prop.mk).
 # The definition has no "interface" lines on purpose: with them,
 # hwservicemanager's ctl.interface_start (sent when cameraserver looks up
 # ICameraProvider legacy/0) would start the provider despite "disabled".

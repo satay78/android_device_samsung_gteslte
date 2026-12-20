@@ -41,3 +41,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.telephony.get_imsi_from_sim=true \
     ro.ril.force_eri_from_xml=true
 
+
+# Debug switches (configs/init/tabe-debug-switches.rc); setprop 0 turns one off
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.vendor.tabe.camera=1
