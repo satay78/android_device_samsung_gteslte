@@ -194,4 +194,8 @@
 
      <!-- disable button backlight setting -->
     <integer name="config_buttonBrightnessSettingDefault">0</integer>
+
+    <!-- CameraService runs in mediaserver (legacy HAL1): let CameraServiceProxy
+         accept calls from the media UID -->
+    <bool name="config_allowMediaUidForCameraServiceProxy">true</bool>
 </resources>
