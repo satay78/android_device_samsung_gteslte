@@ -116,10 +116,6 @@ PRODUCT_COPY_FILES += \
 # Properties
 -include $(LOCAL_PATH)/system_prop.mk
 
-# Kernel capability flags consumed by early userspace.
-PRODUCT_SYSTEM_PROPERTIES += \
-    ro.kernel.ebpf.supported=false
-
 # Call the proprietary setup before the common vendor package so this
 # device's stock T377W Wi-Fi files win duplicate destinations.
 $(call inherit-product, vendor/samsung/gteslte/gteslte-vendor.mk)
