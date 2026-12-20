@@ -35,6 +35,7 @@ PRODUCT_PACKAGES += \
     android.hardware.audio.effect@2.0-impl
 
 PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/init/adb_root_default.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/adb_root_default.rc \
     $(LOCAL_PATH)/ramdisk/etc/init.target.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.gteslte.target.rc
 
 # Boot animation

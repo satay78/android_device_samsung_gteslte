@@ -1,0 +1,8 @@
+# Turn "Rooted debugging" (adb root) on by default on debuggable builds.
+# LineageOS 17.1 keeps this switch in /data/adbroot/enabled; the adb_root
+# service reads it once when it starts (class main) and treats a missing file
+# as off, and no build property sets it. Write it before class main starts.
+# The Settings switch still turns it off until the next boot.
+on post-fs-data && property:ro.debuggable=1
+    mkdir /data/adbroot 0700 root root
+    write /data/adbroot/enabled 1
