@@ -34,7 +34,8 @@ PRODUCT_COPY_FILES += \
 # Init
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/ramdisk/etc/init.target.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.gteslte.target.rc \
-    $(LOCAL_PATH)/configs/init/tabe-debug-switches.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/tabe-debug-switches.rc
+    $(LOCAL_PATH)/configs/init/tabe-debug-switches.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/tabe-debug-switches.rc \
+    $(LOCAL_PATH)/configs/init/adb_root_default.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/adb_root_default.rc
 
 # Boot animation
 TARGET_BOOTANIMATION_PRELOAD := true
