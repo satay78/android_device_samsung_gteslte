@@ -34,6 +34,9 @@ PRODUCT_PACKAGES += \
     android.hardware.audio@2.0-impl \
     android.hardware.audio.effect@2.0-impl
 
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/ramdisk/etc/init.target.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.gteslte.target.rc
+
 # Boot animation
 TARGET_BOOTANIMATION_PRELOAD := true
 TARGET_BOOTANIMATION_TEXTURE_CACHE := true
