@@ -135,3 +135,7 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += persist.sys.usb.config=mtp,adb
 PRODUCT_ODM_PROPERTIES += persist.sys.usb.config=mtp,adb
 PRODUCT_ODM_DLKM_PROPERTIES += persist.sys.usb.config=mtp,adb
 PRODUCT_VENDOR_DLKM_PROPERTIES += persist.sys.usb.config=mtp,adb
+
+# 32-bit only device: there is no 64-bit dex2oat. crDroid enables dex2oat64 in
+# system_ext; the vendor build.prop is loaded later and overrides it.
+PRODUCT_VENDOR_PROPERTIES += dalvik.vm.dex2oat64.enabled=false
