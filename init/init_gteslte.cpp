@@ -73,6 +73,12 @@ void vendor_load_properties()
         property_override("ro.build.description", "on5ltemtr-user 6.0.1 MMB29K G550T1UVU2AQC4 release-keys");
     }
 
+    if (bootloader.compare(0, 5, "T377W") == 0) {
+        property_override("ro.vendor.gps.variant", "t377w");
+    } else if (bootloader.compare(0, 5, "T377T") == 0) {
+        property_override("ro.vendor.gps.variant", "t377t");
+    }
+
     device = GetProperty("ro.product.device", "");
     LOG(ERROR) << "Found bootloader id '" << bootloader.c_str() << "' setting build properties for '" << device.c_str() << "' device\n";
 }
