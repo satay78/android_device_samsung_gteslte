@@ -29,7 +29,8 @@ on property:persist.vendor.tabe.camera=1
 on property:persist.vendor.tabe.camera=0
     stop vendor.camera-provider-2-5
 
-# RIL daemon for SIM 1 (ril-daemon): off by default.
+# RIL daemon for SIM 1 (ril-daemon): on by default
+# (persist.vendor.tabe.ril=1 in system_prop.mk).
 # Same definition as universal3475-common configs/init/rild.rc plus
 # "override" and "disabled". ril-daemon1 (SIM 2) is unchanged.
 # Turn on:  setprop persist.vendor.tabe.ril 1

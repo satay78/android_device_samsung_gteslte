@@ -44,4 +44,5 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 # Debug switches (configs/init/tabe-debug-switches.rc); setprop 0 turns one off
 PRODUCT_PROPERTY_OVERRIDES += \
-    persist.vendor.tabe.camera=1
+    persist.vendor.tabe.camera=1 \
+    persist.vendor.tabe.ril=1
