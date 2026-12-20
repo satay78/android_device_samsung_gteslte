@@ -16,6 +16,9 @@
 
 # Inherit from universal3475-common
 include device/samsung/universal3475-common/BoardConfigCommon.mk
+# Match v6.27 kernel compiler on gteslte; the 4.8 arm-eabi prebuilt is present locally.
+KERNEL_TOOLCHAIN := $(shell pwd)/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8/bin
+KERNEL_TOOLCHAIN_PREFIX := arm-eabi-
 # gteslte kernel uses the 32-bit binder protocol (CONFIG_ANDROID_BINDER_IPC_32BIT=y).
 TARGET_USES_64_BIT_BINDER := false
 
