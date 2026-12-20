@@ -75,8 +75,10 @@ void vendor_load_properties()
 
     if (bootloader.compare(0, 5, "T377W") == 0) {
         property_override("ro.vendor.wifi.variant", "t377w");
+        property_override("ro.vendor.gps.variant", "t377w");
     } else if (bootloader.compare(0, 5, "T377T") == 0) {
         property_override("ro.vendor.wifi.variant", "t377t");
+        property_override("ro.vendor.gps.variant", "t377t");
     }
 
     device = GetProperty("ro.product.device", "");
