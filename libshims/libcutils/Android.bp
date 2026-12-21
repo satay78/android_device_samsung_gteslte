@@ -1,0 +1,5 @@
+cc_library_shared {
+    name: "libcutils_shim",
+    srcs: ["strdup8to16.cpp"],
+    compile_multilib: "32",
+}
