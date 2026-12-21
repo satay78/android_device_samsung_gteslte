@@ -41,6 +41,10 @@ app/mcRegistry/fffffffff0000000000000000000001e.tlbin:vendor/app/mcRegistry/ffff
 
 # RIL
 lib/libsec-ril.so
+# libsec-ril.so needs it; not in stock T377W. J2 donor blob from
+# Exynos3475/android_vendor_samsung universal3475-common at 12a1fb3,
+# precompiled from https://gitlab.com/Exynos7580/android_external_protobuf-compat-2.6
+lib/libprotobuf-cpp-fl26.so|f2436050b38e5acb63d36ad7b24a0c2612d68749
 
 # Sensors
 lib/hw/sensors.universal3475.so:vendor/lib/hw/sensors.universal3475.so
