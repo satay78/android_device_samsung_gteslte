@@ -28,7 +28,8 @@ PRODUCT_COPY_FILES += \
 
 # RIL: strdup8to16 for the stock libsec-ril.so (removed from libcutils after Android 10)
 PRODUCT_PACKAGES += \
-    libcutils_shim
+    libcutils_shim \
+    libsecril_shim
 
 # GPS
 PRODUCT_COPY_FILES += \
