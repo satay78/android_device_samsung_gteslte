@@ -29,7 +29,8 @@ PRODUCT_COPY_FILES += \
 # GPS
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/gps/gps_t377w.xml:$(TARGET_COPY_OUT_VENDOR)/etc/gps_t377w.xml \
-    $(LOCAL_PATH)/configs/gps/gps_t377w.conf:$(TARGET_COPY_OUT_VENDOR)/etc/gps_t377w.conf
+    $(LOCAL_PATH)/configs/gps/gps_t377w.conf:$(TARGET_COPY_OUT_VENDOR)/etc/gps_t377w.conf \
+    $(LOCAL_PATH)/configs/gps/gps_t377w.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/gps.conf
 
 # Init
 PRODUCT_COPY_FILES += \
