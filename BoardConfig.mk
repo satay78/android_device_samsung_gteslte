@@ -61,7 +61,8 @@ TARGET_LD_SHIM_LIBS += \
     /system/lib/libcamera_client.so|/vendor/lib/libcamera_client_shim.so \
     /system/lib/libstagefright.so|/system/lib/libstagefright_shim.so \
     /system/lib/libexynoscamera.so|/system/lib/libexynoscamera_shim.so \
-    /system/lib/libsec-ril.so|libcutils_shim.so
+    /system/lib/libsec-ril.so|libcutils_shim.so \
+    /system/lib/libsec-ril.so|libsecril_shim.so
 
 # Legacy BLOB Support
 TARGET_PROCESS_SDK_VERSION_OVERRIDE += \
