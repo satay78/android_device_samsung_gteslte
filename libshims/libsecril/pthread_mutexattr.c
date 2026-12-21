@@ -12,6 +12,9 @@
 
 #include <errno.h>
 #include <pthread.h>
+#include <stdio.h>
+#include <sys/system_properties.h>
+#include <time.h>
 
 #include <log/log.h>
 
@@ -22,6 +25,17 @@ int pthread_mutexattr_settype(pthread_mutexattr_t* attr, int type) {
         return EINVAL;
     }
     if (!__sync_lock_test_and_set(&logged, 1)) {
+        /*
+         * The main log buffer is a 64 KiB ring on this low-RAM build and the line
+         * is gone within about two minutes; the kernel ring is 64 KiB too. A
+         * property stays until reboot, so also record the call there.
+         */
+        char value[PROP_VALUE_MAX];
+        struct timespec ts;
+        clock_gettime(CLOCK_BOOTTIME, &ts);
+        snprintf(value, sizeof(value), "attr=0x%lx type=%d boottime=%ld",
+                 (unsigned long)*attr, type, (long)ts.tv_sec);
+        __system_property_set("vendor.ril.secril_shim.settype", value);
         ALOGI("pthread_mutexattr_settype interposed (caller attr was 0x%lx, type %d)",
               (unsigned long)*attr, type);
     }
