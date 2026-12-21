@@ -10,9 +10,11 @@
  */
 #define LOG_TAG "libsecril_shim"
 
+#include <dlfcn.h>
 #include <errno.h>
 #include <pthread.h>
 #include <stdio.h>
+#include <string.h>
 #include <sys/system_properties.h>
 #include <time.h>
 
@@ -32,12 +34,19 @@ int pthread_mutexattr_settype(pthread_mutexattr_t* attr, int type) {
          */
         char value[PROP_VALUE_MAX];
         struct timespec ts;
+        Dl_info info;
+        const char* caller = "?";
+        /* libsqlite in the same load group also binds here; name the first caller. */
+        if (dladdr(__builtin_return_address(0), &info) && info.dli_fname) {
+            const char* base = strrchr(info.dli_fname, '/');
+            caller = base ? base + 1 : info.dli_fname;
+        }
         clock_gettime(CLOCK_BOOTTIME, &ts);
-        snprintf(value, sizeof(value), "attr=0x%lx type=%d boottime=%ld",
-                 (unsigned long)*attr, type, (long)ts.tv_sec);
+        snprintf(value, sizeof(value), "attr=0x%lx type=%d boottime=%ld caller=%s",
+                 (unsigned long)*attr, type, (long)ts.tv_sec, caller);
         __system_property_set("vendor.ril.secril_shim.settype", value);
-        ALOGI("pthread_mutexattr_settype interposed (caller attr was 0x%lx, type %d)",
-              (unsigned long)*attr, type);
+        ALOGI("pthread_mutexattr_settype interposed (caller %s, caller attr was 0x%lx, type %d)",
+              caller, (unsigned long)*attr, type);
     }
     /* PTHREAD_MUTEX_DEFAULT: process-private, no priority inheritance. */
     pthread_mutexattr_init(attr);
