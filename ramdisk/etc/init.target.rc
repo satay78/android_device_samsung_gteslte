@@ -21,8 +21,7 @@ on boot
     # Set min_free_kbytes to keep larger VM chuncks lying around
     write /proc/sys/vm/min_free_kbytes 32768
 
-    # Tune virtual memory
-    write /proc/sys/vm/swappiness 160
+    # Tune virtual memory (vm.swappiness is set once, by init.universal3475.rc)
     write /proc/sys/vm/vfs_cache_pressure 50
 
 on fs
