@@ -4,7 +4,7 @@
 vendor/firmware/bcm43454_V0154.0262.hcd
 
 # Camera
-lib/hw/camera.exynos3.so:vendor/lib/hw/camera.vendor.exynos5.so
+lib/hw/camera.exynos3.so:vendor/lib/hw/camera.vendor.exynos5.so|941438ced2c63d8d9b6e3c566afaf815ce6de232
 
 # Audio and media
 vendor/firmware/es305_fw.bin
