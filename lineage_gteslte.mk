@@ -32,6 +32,12 @@ PRODUCT_BRAND := samsung
 PRODUCT_MANUFACTURER := samsung
 PRODUCT_GMS_CLIENTID_BASE := android-samsung
 
+# APEX: ship every APEX uncompressed in /system. A decompressed APEX lives on
+# /data and apexd mounts it on dm-verity, which this kernel lacks
+# (CONFIG_DM_VERITY is not set); pre-installed APEXes mount on plain loop.
+# Set here: an inherited makefile cannot override updatable_apex.mk.
+PRODUCT_COMPRESSED_APEX := false
+
 PRODUCT_BUILD_PROP_OVERRIDES += \
     PRODUCT_NAME=gteslte \
     PRIVATE_BUILD_DESC="gtesltebmc-user 7.1.1 NMF26X T377WVLU3BRG4 release-keys"
