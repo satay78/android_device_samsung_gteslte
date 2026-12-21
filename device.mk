@@ -26,6 +26,10 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths_0.xml \
     $(LOCAL_PATH)/configs/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml
 
+# RIL: strdup8to16 for the stock libsec-ril.so (removed from libcutils after Android 10)
+PRODUCT_PACKAGES += \
+    libcutils_shim
+
 # GPS
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/gps/gps_t377w.xml:$(TARGET_COPY_OUT_VENDOR)/etc/gps_t377w.xml \
