@@ -1,0 +1,10 @@
+cc_library_shared {
+    name: "libsecril_shim",
+    srcs: ["pthread_mutexattr.c"],
+    shared_libs: ["liblog"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+    compile_multilib: "32",
+}
